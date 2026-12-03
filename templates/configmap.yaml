@@ -1,0 +1,14 @@
+{{- $config := deepCopy .Values.config -}}
+{{- $secretRef := get $config.forgejo "administratorCredentialsSecret" -}}
+{{- if eq (get $secretRef "namespace") "" -}}
+{{- $_ := set $secretRef "namespace" .Release.Namespace -}}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "forgejo-registry-provisioner.configMapName" . }}
+  labels:
+    {{- include "forgejo-registry-provisioner.labels" . | nindent 4 }}
+data:
+  config.yaml: |
+    {{- toYaml $config | nindent 4 }}

@@ -1,0 +1,15 @@
+The Forgejo registry provisioner has been installed successfully.
+
+The provisioner runs as a Kubernetes controller and does not expose an application URL or require a Kubernetes Service or Ingress.
+
+Check the deployment:
+
+  kubectl get deployment -n {{ .Release.Namespace }} {{ include "forgejo-registry-provisioner.fullname" . }}
+
+View the provisioner logs:
+
+  kubectl logs -n {{ .Release.Namespace }} deployment/{{ include "forgejo-registry-provisioner.fullname" . }}
+
+The controller reads its configuration from a ConfigMap mounted into the pod. Ensure the configured administrator credentials Secret exists and that the shared Forgejo organization is private.
+
+Flux should manage opted-in Namespace resources and their output annotations, not the generated ForgejoRegistryCredentials resources.
